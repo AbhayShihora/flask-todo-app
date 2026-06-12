@@ -1,0 +1,60 @@
+....FLASK....
+Active environment : .\env\Scripts\activate\ps1
+Run python file : python.\app.py
+install for DB : pip install flask-sqlalchemy 		----- 38:00 minutes
+
+
+//Compulsory in app.py page for run the page or file
+if __name__ == '__main__':
+	app.run(debug=True, port=8000)
+
+
+//Render..
+return render_template('index.html', todo=todo)
+
+
+
+//For making Database - sql database
+from flast_sqlalchemy import SQLAlchemy
+
+app.config['SQLALCHEMY_DATABASE_URI'] = "SQLite://todo.db"
+app.config['SQLALCHEMY_TRACK_MIDIFICATIONS'] = False	//Optional- used for avoid warning
+db = SQLAlchemy(app)
+
+
+Syntax of creating the database from code into SQLite...using OOP concept
+
+class Todo(db.Model):
+	sno = db.Colmn(db.Integer, primary_key=True)
+	title = db.Column(db.String(200), nullable=False)
+
+//Create Database
+powershell import : from app import db
+db.create_all();
+exit();
+
+//Insert Record
+
+
+//Update Record.....
+def update(sno):
+	todo=Todo.query.filter_by(sno=sno).first()
+	return render_template('index.html', todo=todo)
+
+//Delete Record.....
+def delete(sno):
+	todo=Todo.query.filter_by(sno=sno).first()
+	db.session.delete(todo)
+	db.session.commit()
+	return redirect("/")	
+
+
+//SQLite Viewer Website
+SQLite Viewer : website for show the data from db file..
+drag and drop file into this website and execute the query...
+
+//JINJA Template concept....
+inherit one page to another page using jinja templates
+
+
+-> What is @route('/update/<int:sno>')????

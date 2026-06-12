@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Summarizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="top-bar">
+      <button onclick="toggleDarkMode()">🌙 Toggle Mode</button>
+    </div>
+
+    <h1>🧠 AI Text Summarizer</h1>
+
+    <textarea id="inputText" placeholder="Paste your long text here..."></textarea>
+
+    <div class="buttons">
+      <button onclick="summarizeText()">Summarize</button>
+      <button onclick="copyText()">Copy</button>
+    </div>
+
+    <div id="loader" class="loader hidden"></div>
+
+    <div class="output-box">
+      <h3>Summary:</h3>
+      <p id="output">Your summary will appear here...</p>
+    </div>
+
+    <div class="history">
+      <h3>📜 History</h3>
+      <ul id="historyList"></ul>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
